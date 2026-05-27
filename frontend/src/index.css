@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-white font-sans antialiased min-h-screen;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:border-accent/40 hover:shadow-glow;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 rounded-lg bg-accent text-white font-medium transition-all duration-200 hover:opacity-90 hover:shadow-glow-sm;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 rounded-lg border border-white/20 text-white/90 font-medium transition-all duration-200 hover:border-accent/50 hover:bg-white/5;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white placeholder-white/40 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-white/10 rounded;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .print-payslip {
+    background: white !important;
+    color: black !important;
+    border: 1px solid #e5e5e5 !important;
+    box-shadow: none !important;
+  }
+
+  .print-payslip * {
+    color: black !important;
+  }
+}

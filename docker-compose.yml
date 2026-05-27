@@ -1,0 +1,52 @@
+services:
+  employee-service:
+    build: ./employee-service
+    container_name: payflow-employee-service
+    ports:
+      - "8081:8081"
+    networks:
+      - hr-network
+
+  attendance-service:
+    build: ./attendance-service
+    container_name: payflow-attendance-service
+    ports:
+      - "8082:8082"
+    networks:
+      - hr-network
+
+  payslip-service:
+    build: ./payslip-service
+    container_name: payflow-payslip-service
+    ports:
+      - "8083:8083"
+    environment:
+      EMPLOYEE_SERVICE_URL: http://employee-service:8081
+      ATTENDANCE_SERVICE_URL: http://attendance-service:8082
+      CORS_ALLOWED_ORIGINS: http://localhost:3000,http://localhost:5173
+    depends_on:
+      - employee-service
+      - attendance-service
+    networks:
+      - hr-network
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_EMPLOYEE_API: http://localhost:8081
+        VITE_ATTENDANCE_API: http://localhost:8082
+        VITE_PAYSLIP_API: http://localhost:8083
+    container_name: payflow-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - employee-service
+      - attendance-service
+      - payslip-service
+    networks:
+      - hr-network
+
+networks:
+  hr-network:
+    driver: bridge

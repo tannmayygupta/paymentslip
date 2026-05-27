@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS employees (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    department VARCHAR(255) NOT NULL,
+    designation VARCHAR(255) NOT NULL,
+    base_salary DECIMAL(12, 2) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    joining_date DATE NOT NULL
+);
